@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste DISC — Mundo Empreendedor</title>
+<meta name="description" content="Descubra seu perfil comportamental DISC: Dominância, Influência, Estabilidade e Conformidade. Ferramenta do Mundo Empreendedor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;
+--cD:#E4572E;--cI:#F2B705;--cS:#2FBF9B;--cC:#7FA6FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+h1,h2,.brand,.btn,.big,.qtitle{font-family:'Montserrat',sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:40px}
+.brand{font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:20px 0 8px;max-width:640px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:26px}
+.field{margin-bottom:18px}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+input[type=text]{width:100%;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:15px 16px;color:var(--off);font-family:inherit;font-size:16px;outline:none}
+input[type=text]:focus{border-color:var(--blue-light)}
+input[type=text].erro{border-color:#E4572E}
+.erro-msg{color:#FF9B7A;font-size:13px;margin-top:8px;display:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:16px 28px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:#1FA855}
+.btn.whats:hover{background:#25C05F}
+.full{width:100%;margin-top:6px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:13px}
+.meta b{color:var(--off);font-size:20px;display:block;font-family:'Montserrat',sans-serif}
+.progress{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:18px 0 8px}
+.progress i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.qtitle{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.3;margin:26px 0 8px}
+.qhint{color:var(--muted);font-size:14px;margin-bottom:22px}
+.opts{display:grid;gap:14px}
+.opt{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.18);border-radius:16px;padding:20px;color:var(--off);font-family:inherit;font-size:16px;line-height:1.55;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--blue-light);background:rgba(23,75,222,.14);transform:translateY(-1px)}
+.opt.sel{border-color:var(--blue-light);background:rgba(23,75,222,.25)}
+.back{background:none;border:none;color:var(--muted);font-family:inherit;font-size:14px;cursor:pointer;margin-top:20px;padding:6px 0}
+.back:hover{color:var(--off)}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h2{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+@media(max-width:640px){.result-grid{grid-template-columns:1fr}}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:24px}
+.panel h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.big{font-size:26px;font-weight:800;line-height:1.2}
+.big em{font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-light);font-weight:600}
+.second{color:var(--grey);margin-top:8px;font-size:15px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:170px 1fr 48px;align-items:center;gap:12px;margin-top:14px;font-size:13px}
+@media(max-width:520px){.bar-row{grid-template-columns:118px 1fr 44px}}
+.bar{height:12px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.guide{margin-top:18px}
+.guide h3{font-size:17px;margin-bottom:10px;letter-spacing:0;text-transform:none;color:var(--off);font-family:'Montserrat',sans-serif}
+.guide p,.guide li{color:var(--grey);line-height:1.7;font-size:15px}
+.guide ul{padding-left:20px;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+.saved{margin-top:34px}
+.saved h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.saved-item{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:16px;padding:16px 18px;color:var(--off);font-family:inherit;cursor:pointer;margin-bottom:10px;transition:border-color .15s}
+.saved-item:hover{border-color:var(--blue-light)}
+.saved-item b{font-size:15px;display:block}
+.saved-item span{color:var(--muted);font-size:13px}
+.saved-item .perfil{font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;color:var(--blue-light);white-space:nowrap}
+.saved-del{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px}
+.saved-del:hover{color:#FF9B7A}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+.hidden{display:none!important}
+.print-head{display:none;margin-bottom:24px}
+.print-head .rule{width:56px;height:4px;background:#174BDE;margin:10px 0}
+@page{margin:16mm}
+@media print{
+  body{background:#fff;color:#0B1423}
+  header,.actions,.back,footer,.saved,.noprint{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  .panel,.card{background:#F5F5F2;border-color:#D9DEE5;break-inside:avoid}
+  .panel h3{color:#5A6B84}
+  .brand small,.second,.guide p,.guide li,.lead{color:#3A465C}
+  h1 em,h2 em,.big em{color:#174BDE}
+  .ctx{color:#174BDE}
+  .bar{background:#D9DEE5}
+  .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-head{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de gestão</div>
+</header>
+
+<section id="home">
+  <div class="ctx">Teste DISC · 40 perguntas · 6 minutos</div>
+  <h1>Qual é o seu perfil <em>comportamental</em>?</h1>
+  <p class="lead">Dominância, Influência, Estabilidade e Conformidade: todo mundo combina os quatro fatores, mas um deles comanda o seu jeito de decidir, vender, liderar e lidar com pressão. Responda pensando em como você <b>realmente é</b> no trabalho — não em como gostaria de ser.</p>
+  <div class="card">
+    <div class="field">
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" placeholder="Como podemos te chamar?" autocomplete="name">
+      <div class="erro-msg" id="erro-nome">Conta pra gente o seu nome para começar.</div>
+    </div>
+    <div class="field">
+      <label for="empresa">Empresa</label>
+      <input type="text" id="empresa" placeholder="Onde você trabalha ou qual é o seu negócio?" autocomplete="organization">
+    </div>
+    <button class="btn full" id="start">Começar o teste</button>
+  </div>
+  <div class="meta">
+    <div><b>40</b>perguntas rápidas</div>
+    <div><b>4</b>fatores analisados</div>
+    <div><b>PDF</b>resultado bonito para salvar</div>
+  </div>
+  <div class="saved hidden" id="saved-box">
+    <h3>Resultados salvos neste aparelho</h3>
+    <div id="saved-list"></div>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="qmeta"><span>Teste DISC</span><span id="qcount"></span></div>
+  <div class="progress"><i id="qbar"></i></div>
+  <div class="qtitle" id="qtitle"></div>
+  <div class="qhint">Escolha a alternativa que mais combina com você.</div>
+  <div class="opts" id="qopts"></div>
+  <button class="back" id="qback">← Voltar</button>
+</section>
+
+<section id="result" class="hidden">
+  <div class="print-head">
+    <div class="brand" style="color:#0B1423">Mundo Empreendedor</div>
+    <div class="rule"></div>
+    <div style="color:#3A465C;font-size:13px">Negócios conectados. Crescimento com direção.</div>
+  </div>
+  <div class="ctx">Seu resultado · Teste DISC</div>
+  <h2 id="rtitle"></h2>
+  <p class="lead" id="rlead"></p>
+  <div class="result-grid" id="rpanels"></div>
+  <div id="rguides"></div>
+  <div class="actions">
+    <button class="btn" id="pdf">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+    <button class="btn ghost" id="again">Refazer o teste</button>
+    <button class="btn ghost" id="tohome">Ver resultados salvos</button>
+  </div>
+</section>
+
+<footer>
+  <div class="noprint">Mundo Empreendedor · Negócios conectados. Crescimento com direção.</div>
+  <div>SERVIR · ENTREGAR · PERTENCER</div>
+</footer>
+</div>
+
+<script>
+const FATORES={
+ D:{nome:'Dominância',cor:'#E4572E',lema:'resultado, direto ao ponto',
+    desc:'Você é movido a resultado. Decide rápido, gosta de comandar a situação e encara problema como desafio — não como ameaça. Prefere um caminho imperfeito andando a um plano perfeito parado.',
+    fortes:['Decisão rápida e coragem para assumir riscos calculados','Foco em meta: transforma intenção em entrega','Não se intimida com conflito nem com concorrência','Energia alta para tirar projeto do papel'],
+    atencao:['Impaciência com processos lentos e com pessoas detalhistas','Pode atropelar a equipe ao decidir sem ouvir','Tendência a enxergar discordância como resistência pessoal','Risco de entregar rápido e precisar refazer depois'],
+    liderar:'Seja direto: traga o objetivo, o prazo e o impacto — sem rodeio. Dê autonomia e desafios maiores, não microgestão. Feedback curto, específico e focado em resultado. Evite reuniões longas sem decisão no final.',
+    vendas:'Vendendo, você fecha: vai direto à proposta e não teme o "não". Comprando, quer saber o ganho, o prazo e por que vale agora. Para vender para um D, mostre resultado e escassez real — e deixe ele sentir que a decisão é dele.',
+    gestao:'Na gestão, funciona melhor com metas claras, placar visível e liberdade de método. Precisa de alguém ao lado cuidando do detalhe e do clima da equipe, para a pressa não virar custo de retrabalho e rotatividade.'},
+ I:{nome:'Influência',cor:'#F2B705',lema:'pessoas, energia e conexão',
+    desc:'Você é movido a pessoas. Comunica com facilidade, contagia o ambiente e transforma ideia em movimento porque sabe envolver os outros. Reconhecimento e relacionamento são seu combustível.',
+    fortes:['Comunicação natural e poder de persuasão','Otimismo que levanta a energia da equipe','Facilidade para criar relacionamento e abrir portas','Criatividade para vender a ideia e o futuro'],
+    atencao:['Pode prometer mais do que consegue entregar','Dispersão: começa muita coisa, termina menos','Dificuldade com rotina, planilha e detalhe','Busca de aprovação pode adiar decisões impopulares'],
+    liderar:'Reconheça em público e conecte a tarefa a pessoas e propósito. Dê espaço para apresentar, representar e criar. Feedback com calor humano primeiro, ajuste depois. Evite isolar, burocratizar ou só cobrar por escrito.',
+    vendas:'Vendendo, você encanta: cria rapport rápido e vende a experiência. Comprando, decide pela relação e pela emoção do momento. Para vender para um I, conte histórias, mostre quem já comprou e torne a compra uma celebração.',
+    gestao:'Na gestão, brilha mobilizando time e cliente. Precisa de estrutura ao redor: agenda, processo e alguém que transforme entusiasmo em rotina, para a energia não virar promessa esquecida.'},
+ S:{nome:'Estabilidade',cor:'#2FBF9B',lema:'constância, lealdade e calma',
+    desc:'Você é movido a segurança e harmonia. É a pessoa constante, leal e confiável, que mantém o ritmo quando todo mundo acelera ou desiste. Prefere mudança planejada a surpresa.',
+    fortes:['Constância: entrega no mesmo ritmo, sem oscilar','Lealdade e confiabilidade — a palavra vale','Escuta genuína e paciência com pessoas','Capacidade de manter a equipe unida sob pressão'],
+    atencao:['Resistência a mudanças rápidas, mesmo necessárias','Dificuldade para dizer não e impor limites','Pode guardar insatisfação até ela explodir','Ritmo de decisão mais lento em cenários urgentes'],
+    liderar:'Avise mudanças com antecedência e explique o porquê. Dê previsibilidade, rotina clara e tempo para se adaptar. Feedback em particular, com calma e segurança. Evite pressão pública, urgência fabricada e troca de prioridade toda semana.',
+    vendas:'Vendendo, você constrói confiança: o cliente volta porque se sente seguro. Comprando, precisa de tempo, garantia e prova de que não vai se arrepender. Para vender para um S, reduza o risco percebido e nunca force o fechamento na pressão.',
+    gestao:'Na gestão, é o alicerce da operação: processo rodando, cliente atendido, equipe estável. Precisa de estímulo planejado para inovar e de proteção contra sobrecarga — ele aguenta calado até não aguentar mais.'},
+ C:{nome:'Conformidade',cor:'#7FA6FF',lema:'qualidade, lógica e precisão',
+    desc:'Você é movido a qualidade. Analisa antes de agir, questiona o que não faz sentido e só entrega quando está certo. Para você, dado e lógica valem mais que entusiasmo.',
+    fortes:['Análise profunda e pensamento crítico','Padrão alto de qualidade e atenção ao detalhe','Organização e método para executar','Decisões fundamentadas, não impulsivas'],
+    atencao:['Perfeccionismo que atrasa a entrega','Pode travar diante de informação incompleta','Comunicação seca pode parecer frieza ou crítica','Dificuldade para delegar sem controlar cada etapa'],
+    liderar:'Traga dados, critérios e o raciocínio por trás da decisão. Dê tempo para analisar e espaço para questionar. Feedback específico, com evidência e sem exposição pública. Evite "confia e vai": para um C, isso soa como improviso.',
+    vendas:'Vendendo, você domina o produto: responde qualquer objeção técnica. Comprando, compara, pesquisa e desconfia de promessa vaga. Para vender para um C, apresente números, garantias, comparativos e deixe ele verificar tudo.',
+    gestao:'Na gestão, garante padrão, processo e controle de qualidade. Precisa de prazo realista combinado antes e de alguém que o ajude a soltar o "bom o suficiente" quando o perfeito custa a oportunidade.'}
+};
+const KEYS=['D','I','S','C'];
+// 40 perguntas originais; cada uma com uma alternativa por fator (D/I/S/C)
+const PERGUNTAS=[
+ {q:'Diante de um problema urgente na empresa, você…',d:'Decide na hora e assume a frente da solução',i:'Reúne a equipe e mobiliza todo mundo com energia',s:'Mantém a calma e resolve um passo de cada vez',c:'Levanta os dados para entender a causa antes de agir'},
+ {q:'Numa reunião, o seu papel mais natural é…',d:'Conduzir para a decisão e definir responsáveis',i:'Animar a conversa e trazer ideias novas',s:'Ouvir todos e buscar um caminho que funcione para o grupo',c:'Questionar premissas e pedir evidências'},
+ {q:'O que mais te motiva no trabalho?',d:'Bater meta e vencer desafios',i:'Ser reconhecido e estar cercado de gente boa',s:'Ter segurança, rotina estável e boas relações',c:'Fazer um trabalho de qualidade, sem erros'},
+ {q:'Quando recebe uma tarefa nova, você prefere…',d:'Saber o objetivo e ter liberdade para executar do seu jeito',i:'Entender a visão e poder envolver outras pessoas',s:'Receber instruções claras e um prazo confortável',c:'Ter todas as informações e critérios de qualidade definidos'},
+ {q:'Como você lida com um cliente difícil?',d:'Vai direto ao ponto e propõe a solução sem rodeios',i:'Usa carisma para desarmar o clima e reconquistar a pessoa',s:'Escuta com paciência até o cliente se sentir compreendido',c:'Analisa a reclamação com fatos e apresenta a correção exata'},
+ {q:'Seu maior medo profissional é…',d:'Perder o controle da situação',i:'Ser ignorado ou perder o reconhecimento das pessoas',s:'Mudanças bruscas que desestabilizam tudo',c:'Errar e entregar algo abaixo do padrão'},
+ {q:'Num conflito com um sócio ou colega, você…',d:'Enfrenta de frente e resolve na conversa direta',i:'Tenta aliviar o clima e preservar a relação',s:'Evita o confronto e busca um meio-termo tranquilo',c:'Argumenta com lógica e fatos, sem levar para o pessoal'},
+ {q:'Como você organiza o seu dia?',d:'Pelas prioridades que geram mais resultado',i:'Conforme as pessoas e oportunidades que aparecem',s:'Com uma rotina previsível, repetindo o que funciona',c:'Com lista detalhada, horários e método'},
+ {q:'Ao apresentar uma ideia, você costuma…',d:'Focar no ganho e no que precisa ser decidido',i:'Contar uma história e contagiar a plateia',s:'Mostrar como a ideia traz segurança para todos',c:'Apresentar dados, comparativos e riscos mapeados'},
+ {q:'Quando algo dá errado, sua primeira reação é…',d:'Procurar quem resolve e cobrar a correção imediata',i:'Manter o ânimo do time e virar a página rápido',s:'Segurar a onda e apoiar quem está abalado',c:'Investigar onde o processo falhou para não repetir'},
+ {q:'Você se sente mais realizado quando…',d:'Supera um concorrente ou um recorde próprio',i:'Recebe elogios e vê as pessoas empolgadas com você',s:'Sente que o ambiente está harmonioso e estável',c:'Entrega um trabalho impecável, reconhecido pela qualidade'},
+ {q:'Diante de uma mudança grande na empresa, você…',d:'Enxerga oportunidade e quer liderar a transição',i:'Fica empolgado com o novo e quer contar para todo mundo',s:'Precisa de tempo e de um plano para se adaptar',c:'Quer entender os impactos e os riscos antes de apoiar'},
+ {q:'Seu estilo de comunicação é mais…',d:'Curto, direto e objetivo',i:'Expressivo, caloroso e cheio de histórias',s:'Calmo, acolhedor e cuidadoso com as palavras',c:'Preciso, técnico e bem fundamentado'},
+ {q:'Numa negociação, você ganha pelo…',d:'Posicionamento firme e senso de urgência',i:'Relacionamento e poder de convencimento',s:'Confiança construída ao longo do tempo',c:'Domínio técnico e argumentos sólidos'},
+ {q:'O que mais te irrita no trabalho?',d:'Lentidão e gente que não decide',i:'Ambiente frio, sem interação nem reconhecimento',s:'Pressão constante e mudanças sem aviso',c:'Improviso, bagunça e falta de critério'},
+ {q:'Quando precisa aprender algo novo, você…',d:'Aprende fazendo, direto na prática',i:'Aprende conversando e trocando com outras pessoas',s:'Prefere um passo a passo tranquilo, no seu ritmo',c:'Estuda a fundo, lê o manual e domina a teoria'},
+ {q:'Como os outros provavelmente te descrevem?',d:'Determinado e exigente',i:'Comunicativo e animado',s:'Paciente e confiável',c:'Analítico e perfeccionista'},
+ {q:'Ao montar uma equipe, você valoriza mais…',d:'Gente rápida, ambiciosa e orientada a meta',i:'Gente criativa, sociável e com energia',s:'Gente leal, estável e que trabalha bem em grupo',c:'Gente competente, precisa e comprometida com padrão'},
+ {q:'Com prazos apertados, você…',d:'Acelera, corta o supérfluo e entrega',i:'Mobiliza ajuda e mantém o clima leve até o fim',s:'Mantém o ritmo constante e avisa se algo ameaçar o prazo',c:'Reprioriza com método para não sacrificar a qualidade'},
+ {q:'Sua relação com regras e processos é…',d:'Regra boa é a que não atrapalha o resultado',i:'Processo demais mata a criatividade',s:'Processo claro traz segurança para trabalhar',c:'Processo bem feito é o que garante qualidade'},
+ {q:'Numa festa ou evento de networking, você…',d:'Vai direto às pessoas que podem gerar negócio',i:'Circula, conhece todo mundo e vira o centro da roda',s:'Fica com quem já conhece e conversa com calma',c:'Observa, escolhe poucas conversas e aprofunda'},
+ {q:'Quando recebe um feedback crítico, você…',d:'Quer saber o impacto e o que fazer diferente já',i:'Sente o baque, mas busca recuperar a confiança da pessoa',s:'Fica magoado por dentro, mesmo sem demonstrar',c:'Avalia se a crítica tem fundamento técnico'},
+ {q:'Você prefere trabalhar…',d:'Com autonomia total e metas desafiadoras',i:'Em equipe, com troca constante de ideias',s:'Num ambiente estável, com pessoas de confiança',c:'Com foco, silêncio e tempo para caprichar'},
+ {q:'Ao tomar uma decisão importante, você confia mais…',d:'No seu instinto e na experiência prática',i:'Na opinião das pessoas em quem confia',s:'No caminho mais seguro e testado',c:'Nos dados e na análise de cenários'},
+ {q:'Seu ponto forte em vendas é…',d:'Fechamento: você pede a decisão sem medo',i:'Encantamento: o cliente compra você primeiro',s:'Fidelização: o cliente volta e indica',c:'Consultoria: você prova com números que vale a pena'},
+ {q:'Quando o plano sai do trilho, você…',d:'Muda a rota na hora, sem apego ao plano original',i:'Improvisa com criatividade e mantém o time motivado',s:'Tenta voltar ao plano com o mínimo de turbulência',c:'Para, recalcula e só retoma com o novo plano validado'},
+ {q:'O reconhecimento que mais te marca é…',d:'Ser visto como quem entrega resultado',i:'Elogio público e celebração com a equipe',s:'A confiança silenciosa de quem conta com você',c:'Ser referência técnica na sua área'},
+ {q:'Diante de uma meta agressiva, você…',d:'Aceita o desafio e já monta a estratégia de ataque',i:'Se empolga e contagia o time com a visão da vitória',s:'Pergunta se há estrutura e tempo para sustentar o ritmo',c:'Questiona se a meta é realista com base nos números'},
+ {q:'Como você lida com detalhes?',d:'Delega: detalhe demais trava o avanço',i:'Esquece fácil quando está empolgado com o todo',s:'Cuida dos detalhes da rotina com constância',c:'Detalhe é onde a qualidade mora — você confere tudo'},
+ {q:'Numa conversa difícil com um funcionário, você…',d:'Fala o que precisa ser dito, sem amaciar demais',i:'Começa pelo lado positivo e tenta manter a relação',s:'Escolhe as palavras para não magoar e oferece apoio',c:'Traz exemplos concretos e critérios claros de melhora'},
+ {q:'Seu ritmo de trabalho ideal é…',d:'Intenso, com vários desafios ao mesmo tempo',i:'Variado, com gente e novidade todo dia',s:'Regular e previsível, sem sobressaltos',c:'Concentrado, com tempo para aprofundar'},
+ {q:'Quando alguém discorda de você em público, você…',d:'Defende sua posição com firmeza',i:'Usa humor e jogo de cintura para virar o clima',s:'Evita o embate e conversa depois, em particular',c:'Pede os argumentos e rebate com lógica'},
+ {q:'Você investe seu dinheiro com mais facilidade em…',d:'Algo que acelere crescimento e retorno',i:'Experiências e coisas que pode compartilhar',s:'Segurança e reserva para imprevistos',c:'Estudo, ferramenta e melhoria de qualidade'},
+ {q:'O elogio que você mais gosta de ouvir é…',d:'"Você resolveu o que ninguém resolvia"',i:'"Você tem uma energia que contagia"',s:'"Com você por perto, tudo fica mais tranquilo"',c:'"Seu trabalho é o mais bem feito que já vi"'},
+ {q:'Ao delegar uma tarefa, você…',d:'Passa o objetivo e cobra o resultado',i:'Passa empolgando a pessoa com a importância da missão',s:'Passa com calma, garantindo que a pessoa se sinta capaz',c:'Passa com instruções detalhadas e confere a entrega'},
+ {q:'Sua maior contribuição numa empresa é…',d:'Fazer acontecer e gerar resultado',i:'Conectar pessoas e vender a visão',s:'Manter a operação estável e a equipe unida',c:'Garantir padrão, processo e qualidade'},
+ {q:'Quando tem tempo livre no trabalho, você…',d:'Procura o próximo desafio ou meta',i:'Conversa, troca ideias e fortalece relações',s:'Organiza suas coisas e ajuda quem precisa',c:'Estuda, revisa e melhora o que já existe'},
+ {q:'Como você reage a uma crítica ao seu trabalho?',d:'Se for para melhorar o resultado, aceita e ajusta rápido',i:'Prefere que venha com reconhecimento junto',s:'Precisa de tempo para processar sem se abalar',c:'Quer entender exatamente onde está o erro'},
+ {q:'Num projeto em grupo, você naturalmente assume…',d:'A liderança e a cobrança de prazos',i:'A apresentação e o relacionamento com o cliente',s:'O suporte constante para ninguém ficar para trás',c:'A parte técnica e o controle de qualidade'},
+ {q:'Daqui a cinco anos, você quer ser reconhecido como…',d:'Alguém que construiu e venceu',i:'Alguém que inspirou e conectou pessoas',s:'Alguém em quem todos confiam',c:'Alguém que elevou o padrão da área'}
+];
+const STORAGE_KEY='me_disc_resultados';
+let perguntas=[],idx=0,respostas=[],nome='',empresa='';
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function embaralhar(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function mostrar(id){['home','quiz','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo({top:0,behavior:'smooth'});}
+
+function carregarSalvos(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch(e){return[];}}
+function salvarResultado(r){
+  const lista=carregarSalvos();
+  lista.unshift(r);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(lista.slice(0,50)));}catch(e){}
+  renderSalvos();
+}
+function renderSalvos(){
+  const lista=carregarSalvos();
+  const box=$('saved-box'),el=$('saved-list');
+  el.innerHTML='';
+  box.classList.toggle('hidden',lista.length===0);
+  lista.forEach(r=>{
+    const b=document.createElement('button');b.className='saved-item';
+    const info=document.createElement('div');
+    const nomeEl=document.createElement('b');nomeEl.textContent=r.nome+(r.empresa?' · '+r.empresa:'');
+    const sub=document.createElement('span');
+    sub.textContent=new Date(r.data).toLocaleDateString('pt-BR')+' — '+FATORES[r.predominante].nome+' com '+FATORES[r.secundario].nome;
+    info.appendChild(nomeEl);info.appendChild(sub);
+    const perfil=document.createElement('div');perfil.className='perfil';perfil.textContent=r.predominante+r.secundario;
+    const del=document.createElement('span');del.className='saved-del';del.textContent='×';del.title='Excluir resultado';
+    del.onclick=ev=>{ev.stopPropagation();
+      const nova=carregarSalvos().filter(x=>x.id!==r.id);
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(nova));}catch(e){}
+      renderSalvos();};
+    b.appendChild(info);b.appendChild(perfil);b.appendChild(del);
+    b.onclick=()=>mostrarResultado(r);
+    el.appendChild(b);
+  });
+}
+
+$('start').onclick=()=>{
+  nome=$('nome').value.trim();empresa=$('empresa').value.trim();
+  if(!nome){$('nome').classList.add('erro');$('erro-nome').style.display='block';$('nome').focus();return;}
+  $('nome').classList.remove('erro');$('erro-nome').style.display='none';
+  perguntas=PERGUNTAS.map(p=>({q:p.q,opts:embaralhar(KEYS.map(k=>({fator:k,texto:p[k.toLowerCase()]})))}));
+  idx=0;respostas=[];
+  mostrar('quiz');renderQ();
+};
+function renderQ(){
+  const q=perguntas[idx];
+  $('qcount').textContent=(idx+1)+' de '+perguntas.length;
+  $('qbar').style.width=(idx/perguntas.length*100)+'%';
+  $('qtitle').textContent=q.q;
+  $('qopts').innerHTML='';
+  q.opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt'+(respostas[idx]===o.fator?' sel':'');
+    b.textContent=o.texto;
+    b.onclick=()=>{respostas[idx]=o.fator;idx++;idx<perguntas.length?renderQ():finalizar();};
+    $('qopts').appendChild(b);
+  });
+  $('qback').style.visibility=idx===0?'hidden':'visible';
+}
+$('qback').onclick=()=>{if(idx>0){idx--;renderQ();}};
+
+function pontuar(resps){
+  const p={D:0,I:0,S:0,C:0};
+  resps.forEach(f=>{if(p[f]!==undefined)p[f]++;});
+  const total=resps.length||1;
+  return KEYS.map(k=>({k,v:p[k],pct:Math.round(p[k]/total*100)})).sort((a,b)=>b.v-a.v);
+}
+function finalizar(){
+  const rank=pontuar(respostas);
+  const r={id:Date.now(),nome:nome,empresa:empresa,data:new Date().toISOString(),
+    scores:{},predominante:rank[0].k,secundario:rank[1].k};
+  rank.forEach(x=>r.scores[x.k]={v:x.v,pct:x.pct});
+  salvarResultado(r);
+  mostrarResultado(r);
+}
+function mostrarResultado(r){
+  const rank=KEYS.map(k=>({k:k,v:r.scores[k].v,pct:r.scores[k].pct})).sort((a,b)=>b.v-a.v);
+  const [a,b]=rank,fa=FATORES[a.k],fb=FATORES[b.k];
+  const primeiro=r.nome?r.nome.split(' ')[0]:'';
+  $('rtitle').innerHTML=(primeiro?esc(primeiro)+', seu':'Seu')+' perfil é <em>'+fa.nome+'</em> com '+fb.nome+'.';
+  $('rlead').textContent=(r.empresa?r.empresa+' · ':'')+'Resultado de '+new Date(r.data).toLocaleDateString('pt-BR')+'. Ninguém é um fator só: o predominante comanda, o secundário tempera. É essa combinação que aparece no seu jeito de decidir, vender e liderar.';
+  const barras=rank.map(x=>'<div class="bar-row"><span><span class="dot" style="background:'+FATORES[x.k].cor+'"></span>'+x.k+' · '+FATORES[x.k].nome+'</span><div class="bar"><i style="width:'+x.pct+'%;background:'+FATORES[x.k].cor+'"></i></div><b>'+x.pct+'%</b></div>').join('');
+  $('rpanels').innerHTML=
+    '<div class="panel"><h3>Perfil predominante · '+a.k+'</h3><div class="big"><em>'+fa.nome+'</em></div>'+
+    '<p class="second">'+fa.lema+'. '+fa.desc+'</p></div>'+
+    '<div class="panel"><h3>Seus 4 fatores</h3>'+barras+
+    '<p class="second" style="margin-top:16px">Secundário: <b>'+b.k+' · '+fb.nome+'</b> ('+b.pct+'%) — '+fb.lema+'. É ele que aparece quando o predominante não resolve sozinho.</p></div>';
+  const lista=arr=>'<ul>'+arr.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  $('rguides').innerHTML=
+    '<div class="panel guide"><h3>Pontos fortes do perfil '+a.k+'</h3>'+lista(fa.fortes)+'</div>'+
+    '<div class="panel guide"><h3>Pontos de atenção</h3>'+lista(fa.atencao)+'</div>'+
+    '<div class="panel guide"><h3>Como liderar e se comunicar com este perfil</h3><p>'+fa.liderar+'</p></div>'+
+    '<div class="panel guide"><h3>Aplicação em vendas</h3><p>'+fa.vendas+'</p></div>'+
+    '<div class="panel guide"><h3>Aplicação em gestão</h3><p>'+fa.gestao+'</p>'+
+    '<p style="margin-top:10px">E o tempero do secundário ('+fb.nome+') pede atenção a isto: '+fb.atencao[0].charAt(0).toLowerCase()+fb.atencao[0].slice(1)+'.</p></div>';
+  const msg='Fiz o Teste DISC do Mundo Empreendedor'+(primeiro?' ('+primeiro+')':'')+': meu perfil é '+a.k+' · '+fa.nome+' ('+a.pct+'%), com '+b.k+' · '+fb.nome+' ('+b.pct+'%) como secundário. Descubra o seu também!';
+  $('whats').href='https://wa.me/?text='+encodeURIComponent(msg);
+  mostrar('result');
+}
+$('pdf').onclick=()=>window.print();
+$('again').onclick=()=>mostrar('home');
+$('tohome').onclick=()=>{renderSalvos();mostrar('home');};
+renderSalvos();
+</script>
+</body>
+</html>
