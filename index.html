@@ -155,6 +155,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-
   <p class="lead" id="rlead"></p>
   <div class="result-grid" id="rpanels"></div>
   <div id="rguides"></div>
+  <p id="vinculo" class="lead" style="font-size:15px;margin-top:22px" role="status"></p>
   <div class="actions">
     <button class="btn" id="pdf">Baixar PDF / Imprimir</button>
     <a class="btn whats" id="whats" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
@@ -321,6 +322,33 @@ function finalizar(){
   salvarResultado(r);
   mostrarResultado(r);
 }
+
+/* Vínculo com o portal Mundo Empreendedor: aberta pelo portal (aba com
+   opener + mundo_vinculo=1), devolve o resultado para salvar no perfil
+   de quem está logado. Aberta solta, funciona igual e só guarda aqui. */
+const VINCULO=(()=>{try{const q=new URLSearchParams(location.search);
+  const origem=q.get('mundo_origem')||'';
+  const ok=q.get('mundo_vinculo')==='1'&&/^https:\/\/(mundoempreendedor|plataforma-mundo-empreendedor)\.vercel\.app$/.test(origem);
+  return ok?origem:'';}catch(e){return '';}})();
+function enviarParaPortal(r){
+  const box=$('vinculo');
+  if(!VINCULO||!window.opener){if(box)box.textContent='';return;}
+  if(box)box.textContent='Vinculando este resultado ao seu perfil no portal…';
+  const resumo=FATORES[r.predominante].nome+' com '+FATORES[r.secundario].nome+
+    ' · D '+r.scores.D.pct+'% · I '+r.scores.I.pct+'% · S '+r.scores.S.pct+'% · C '+r.scores.C.pct+
+    '% — '+FATORES[r.predominante].lema+'.';
+  window.opener.postMessage({type:'mundo:tool-result',slug:'teste-disc',
+    primary:r.predominante+r.secundario,summary:resumo,external_id:String(r.id),
+    scores:r.scores,completed_at:r.data,
+    answers:{nome:r.nome,empresa:r.empresa}},VINCULO);
+}
+addEventListener('message',e=>{
+  if(!VINCULO||e.origin!==VINCULO||!e.data||e.data.type!=='mundo:tool-result-ack')return;
+  const box=$('vinculo');if(!box)return;
+  box.textContent=e.data.ok?'✓ Resultado '+e.data.primary+' salvo e vinculado ao seu perfil no portal Mundo Empreendedor.'
+    :'⚠ '+(e.data.message||'Não consegui vincular ao portal. Volte ao portal logado e abra o teste por lá.');
+});
+
 function mostrarResultado(r){
   const rank=KEYS.map(k=>({k:k,v:r.scores[k].v,pct:r.scores[k].pct})).sort((a,b)=>b.v-a.v);
   const [a,b]=rank,fa=FATORES[a.k],fb=FATORES[b.k];
@@ -344,6 +372,7 @@ function mostrarResultado(r){
   const msg='Fiz o Teste DISC do Mundo Empreendedor'+(primeiro?' ('+primeiro+')':'')+': meu perfil é '+a.k+' · '+fa.nome+' ('+a.pct+'%), com '+b.k+' · '+fb.nome+' ('+b.pct+'%) como secundário. Descubra o seu também!';
   $('whats').href='https://wa.me/?text='+encodeURIComponent(msg);
   mostrar('result');
+  enviarParaPortal(r);
 }
 $('pdf').onclick=()=>window.print();
 $('again').onclick=()=>mostrar('home');
